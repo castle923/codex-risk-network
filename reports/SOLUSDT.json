@@ -1,0 +1,13 @@
+{
+  "symbol": "SOLUSDT",
+  "fingerprint": "6995bc1045946548dba35b2581d9ddb214f327dbd8876fb75a2b0c208b97e70f",
+  "passed": true,
+  "freqtrade": "2026.11",
+  "vectorbt": "1.2.2",
+  "candles": 8766,
+  "entryDiff": 0,
+  "exitDiff": 0,
+  "fills": 62,
+  "pnl": 97.83716727042747,
+  "fees": 125.63296544130823
+}

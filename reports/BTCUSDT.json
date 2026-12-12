@@ -1,0 +1,13 @@
+{
+  "symbol": "BTCUSDT",
+  "fingerprint": "0df912a0644d23c789870c69683af1b22399fa4de6a0fd15652e260b40da4e77",
+  "passed": true,
+  "freqtrade": "2026.11",
+  "vectorbt": "1.2.2",
+  "candles": 8766,
+  "entryDiff": 0,
+  "exitDiff": 0,
+  "fills": 58,
+  "pnl": -120.08881525307697,
+  "fees": 115.85860405076338
+}

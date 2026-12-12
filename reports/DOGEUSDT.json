@@ -1,0 +1,13 @@
+{
+  "symbol": "DOGEUSDT",
+  "fingerprint": "720638b18eff0186604e9ad402052baa51ee00b8e40ded33714865c1fb748e87",
+  "passed": true,
+  "freqtrade": "2026.11",
+  "vectorbt": "1.2.2",
+  "candles": 8766,
+  "entryDiff": 0,
+  "exitDiff": 0,
+  "fills": 48,
+  "pnl": 1233.4240643086005,
+  "fees": 105.65056619452534
+}

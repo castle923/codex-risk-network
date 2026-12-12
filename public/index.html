@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Codex Risk Network · 위험 관리 에이전트</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="risk.css">
+  <link rel="stylesheet" href="interaction.css">
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <img src="mark.svg" alt="" width="37" height="37">
+      <h1>Codex <span>Risk Network</span></h1>
+    </div>
+    <button id="source" data-act="sources"><i data-icon="database"></i><span id="sourceLabel">서비스 운영 · 예시</span><i data-icon="chevron-down"></i></button>
+    <div class="bar-actions">
+      <button class="square" data-act="help" title="사용 안내 및 판정 기준" aria-label="사용 안내 및 판정 기준"><i data-icon="circle-question-mark"></i></button>
+      <button class="outline" data-act="report"><i data-icon="scroll-text"></i>위험 보고서</button>
+    </div>
+  </header>
+  <div class="dashboard">
+    <aside class="monitor">
+      <div class="bar"><h2><i data-icon="layers"></i>노드 현황 <span id="total">7</span></h2></div>
+      <div id="counts"></div>
+      <div id="nodeList" aria-label="관측 노드"></div>
+      <button data-act="edit" class="outline edit"><i data-icon="sliders-horizontal"></i>노드 및 기준 편집</button>
+    </aside>
+    <section class="network">
+      <div class="bar"><h2><i data-icon="orbit"></i>위험 네트워크</h2>
+        <div class="tools">
+          <button data-act="experiment" id="experiment" aria-expanded="false" aria-controls="lab"><i data-icon="flask-conical"></i>가상 실험</button>
+          <button data-act="motion" title="회전 일시정지" aria-label="회전 일시정지"><i data-icon="pause"></i></button>
+          <button data-act="reset" title="시점 초기화" aria-label="시점 초기화"><i data-icon="rotate-ccw"></i></button>
+          <button data-act="expand" title="네트워크 확대" aria-label="네트워크 확대"><i data-icon="maximize-2"></i></button>
+        </div>
+      </div>
+      <div class="scene">
+        <canvas id="graph" aria-label="7개 노드의 위험도와 의존 관계입니다. 드래그로 회전하고 노드를 선택하거나 두 번 눌러 가상 실험을 여세요. 목록에서도 선택할 수 있습니다."></canvas>
+      </div>
+      <div class="legend" id="legend">드래그로 회전<span></span>더블클릭으로 실험</div>
+      <div id="links"></div>
+      <div id="lab" hidden>
+        <div class="lab-title">
+          <b id="labName"></b>
+          <button data-act="ledger" class="text-link" id="logLabel">실험 기록</button>
+          <button data-act="undo" title="실험 한 단계 되돌리기" aria-label="실험 되돌리기"><i data-icon="rotate-ccw"></i></button>
+          <button data-act="redo" title="되돌린 실험 다시 적용" aria-label="실험 다시 실행"><i data-icon="rotate-ccw"></i></button>
+        </div>
+        <div class="adjust">
+          <input id="level" type="range" min="0" aria-label="가상 측정값" aria-describedby="labResult">
+          <output for="level" id="preview"></output>
+        </div>
+        <div class="presets">
+          <button class="critical" data-preset="critical"><i class="dot"></i>장애 발생</button>
+          <button class="warning" data-preset="warning"><i class="dot"></i>주의</button>
+          <button class="unknown" data-preset="unknown"><i class="dot"></i>수신 중단</button>
+          <button class="normal" data-preset="normal"><i class="dot"></i>정상 복구</button>
+        </div>
+        <div role="status" id="labResult"></div>
+      </div>
+    </section>
+    <aside class="agent">
+      <div class="bar"><h2><i data-icon="shield-check"></i>위험 관리 에이전트</h2><button class="text-link" data-act="focus" title="점검 우선순위 보기">우선순위<i data-icon="chevron-right"></i></button></div>
+      <div id="detail"></div>
+      <div class="agentActions">
+        <button class="text-link review" data-act="review"><span id="reviewLabel">Codex 검토</span><i data-icon="chevron-right"></i></button>
+        <button class="primary" data-act="ask" aria-controls="dialogue" aria-expanded="false"><i data-icon="bot"></i><span>에이전트에게 질문</span><i data-icon="arrow-up-right"></i></button>
+      </div>
+      <div id="dialogue" hidden>
+        <div class="chat-head">
+          <button class="text-link" data-act="details" aria-label="노드 상세로 돌아가기"><i data-icon="arrow-left"></i>상세</button>
+          <small>로컬 규칙형</small>
+          <button class="text-link" data-act="clearChat">대화 지우기</button>
+        </div>
+        <div id="thread" role="log" aria-label="위험 관리 대화" aria-live="polite"></div>
+        <div class="ask-area">
+          <div id="quick"></div>
+          <form id="askForm">
+            <label id="topic" for="question"></label>
+            <div class="compose">
+              <input id="question" aria-label="에이전트에게 질문 입력" type="text" placeholder="예) 3번은 왜 위험해?" autocomplete="off" maxlength="160" required>
+              <button type="submit" class="primary" aria-label="질문 보내기"><i data-icon="arrow-up"></i></button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <section class="timeline">
+    <div class="strip"><h2><i data-icon="chart-spline"></i><span id="trendName">최고 위험 점수</span></h2>
+      <span id="sourceNote"></span><button class="text-link" data-act="events">변동 기록 <i data-icon="arrow-up-right"></i></button></div>
+    <div id="transport"></div>
+  </section>
+</main>
+<div id="notice" role="status" hidden></div>
+<dialog id="panel" aria-labelledby="title">
+  <div class="bar"><h2 id="title"></h2><button data-act="close" aria-label="닫기"><i data-icon="x"></i></button></div>
+  <article id="body"></article>
+</dialog>
+<input hidden id="importFile" type="file" accept="application/json,.json">
+<script type="module" src="risk-app.js"></script>
+</body>
+</html>

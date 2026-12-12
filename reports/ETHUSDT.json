@@ -1,0 +1,13 @@
+{
+  "symbol": "ETHUSDT",
+  "fingerprint": "5d20dceddced6a3d25674c3b42ad1161ba8877cdfa3103b3fcdf97613bd75dcb",
+  "passed": true,
+  "freqtrade": "2026.11",
+  "vectorbt": "1.2.2",
+  "candles": 8766,
+  "entryDiff": 0,
+  "exitDiff": 0,
+  "fills": 74,
+  "pnl": 203.49103534797814,
+  "fees": 150.6402006916561
+}

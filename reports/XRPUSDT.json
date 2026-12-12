@@ -1,0 +1,13 @@
+{
+  "symbol": "XRPUSDT",
+  "fingerprint": "abf82f1d1c1a10072b6175f4638bb664785998cff16d0284abf0c3721e15ba42",
+  "passed": true,
+  "freqtrade": "2026.11",
+  "vectorbt": "1.2.2",
+  "candles": 8766,
+  "entryDiff": 0,
+  "exitDiff": 0,
+  "fills": 50,
+  "pnl": 115.65111495964629,
+  "fees": 98.23267069626804
+}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Codex Alpha Engine · 전략 연구실</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <img src="mark.svg" width="48" height="48" alt="">
+      <div><h1>Codex <span>Alpha Engine</span></h1>
+      <p><i class="light"></i> 로컬 백테스트 <b>·</b> <span id="pair">BTC / USDT</span> <b>·</b> 4H</p></div>
+    </div>
+    <div id="kpis"></div>
+    <div class="tools">
+      <button class="agent-link" data-act="review" title="Codex 에이전트" aria-label="Codex 에이전트"><i data-icon="terminal"></i><span>Codex 검토</span></button>
+      <button data-act="settings" title="연구 설정" aria-label="연구 설정"><i data-icon="sliders-horizontal"></i></button>
+    </div>
+  </header>
+  <nav id="modules" aria-label="전략 모듈"></nav>
+  <div class="workspace">
+    <div class="desk">
+      <section class="markets">
+        <div class="bar"><h2><i data-icon="chart-candlestick"></i>마켓 모니터</h2>
+          <nav id="tabs" aria-label="마켓 보기">
+            <button data-tab="quotes" aria-pressed="true">시세</button><button data-tab="chart">차트</button><button data-tab="compare">전략 비교</button>
+          </nav>
+        </div>
+        <div id="market"></div>
+      </section>
+      <section class="research">
+        <div class="bar"><h2><i data-icon="terminal"></i>전략 검증 로그</h2><button class="link" data-act="report">전체 보고서 <i data-icon="arrow-up-right"></i></button></div>
+        <div id="logs"></div>
+        <div id="verdict"></div>
+      </section>
+    </div>
+    <section class="network">
+      <div class="bar"><h2><i data-icon="waypoints"></i>전략 네트워크</h2>
+        <span class="muted micro" id="graphInfo">07 NODES</span>
+        <div class="tools">
+          <button data-act="pause" title="회전 일시정지" aria-label="회전 일시정지"><i data-icon="pause"></i></button>
+          <button data-act="expand" title="확대" aria-label="확대"><i data-icon="maximize-2"></i></button>
+        </div>
+      </div>
+      <div class="scene">
+        <canvas id="orb" aria-label="7개 모듈을 연결한 회전 네트워크입니다. 드래그로 회전하고 번호를 눌러 상세 분석을 엽니다."></canvas>
+        <div id="hud"></div>
+      </div>
+      <div id="selection"></div>
+    </section>
+  </div>
+  <footer>
+    <span class="meta"><i data-icon="database"></i> Binance <span id="source">2022 – 2025 · 4H</span></span>
+    <span id="audit" class="meta"></span>
+    <div class="actions">
+      <button class="btn" data-act="report"><i data-icon="scroll-text"></i>백테스트 결과</button>
+      <button class="btn primary" data-act="replay"><i data-icon="play"></i>모의 거래 재생</button>
+    </div>
+  </footer>
+</main>
+<div id="loading" role="status">시세 파일과 전략을 검증하고 있습니다…</div>
+<dialog id="panel" aria-labelledby="dialogTitle">
+  <div class="bar"><h2 id="dialogTitle"></h2><button data-act="close" aria-label="닫기"><i data-icon="x"></i></button></div>
+  <article id="content"></article>
+</dialog>
+<script type="module" src="app.js"></script>
+</body></html>

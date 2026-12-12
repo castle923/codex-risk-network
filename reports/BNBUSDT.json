@@ -1,0 +1,13 @@
+{
+  "symbol": "BNBUSDT",
+  "fingerprint": "e070983bc41921e94664e9ec81206de529067abc077344aeace189e0a1309493",
+  "passed": true,
+  "freqtrade": "2026.11",
+  "vectorbt": "1.2.2",
+  "candles": 8766,
+  "entryDiff": 0,
+  "exitDiff": 0,
+  "fills": 78,
+  "pnl": 17.072420076460276,
+  "fees": 155.80036642224846
+}
